@@ -39,7 +39,7 @@ def get_condition_filter(condition: _SplitCondition) -> Callable[[BaseException]
     raise TypeError("expected a function, exception type or tuple of exception types")
 
 
-class BaseExceptionGroup(BaseException, Generic[EBase]):
+class BaseExceptionGroup(Generic[EBase]):
     """A combination of multiple unrelated exceptions."""
 
     def __new__(
