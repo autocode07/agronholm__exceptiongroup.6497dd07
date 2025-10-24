@@ -154,9 +154,6 @@ class BaseExceptionGroup(BaseException, Generic[EBase]):
         eg.__note__ = self.__note__
         return eg
 
-    def __str__(self) -> str:
-        return self.message
-
     def __repr__(self) -> str:
         return f"{self.__class__.__name__}({self.message!r}, {self._exceptions!r})"
 
