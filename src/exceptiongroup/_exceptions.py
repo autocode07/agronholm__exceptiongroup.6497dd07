@@ -18,9 +18,6 @@ _SplitCondition = Union[
 def check_direct_subclass(
     exc: BaseException, parents: tuple[type[BaseException]]
 ) -> bool:
-    for cls in getmro(exc.__class__)[:-1]:
-        if cls in parents:
-            return True
 
     return False
 
