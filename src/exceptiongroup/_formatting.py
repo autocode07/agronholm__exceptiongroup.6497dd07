@@ -83,6 +83,14 @@ def traceback_exception_init(
 
 class _ExceptionPrintContext:
     def __init__(self):
+        """
+        Initializes the state for printing an exception traceback.
+
+        Attributes:
+            seen (set): A set of IDs of exceptions that have been seen and formatted.
+            exception_group_depth (int): The current depth of nested exception groups.
+            need_close (bool): A flag indicating if a closing line for an exception group is needed.
+        """
         self.seen = set()
         self.exception_group_depth = 0
         self.need_close = False
