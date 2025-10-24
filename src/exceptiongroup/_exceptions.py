@@ -80,7 +80,7 @@ class BaseExceptionGroup(BaseException, Generic[EBase]):
     def exceptions(self) -> tuple[EBase, ...]:
         return tuple(self._exceptions)
 
-    def subgroup(self: T, __condition: _SplitCondition[EBase]) -> T | None:
+    def subgroup(self: T, __condition: _SplitCondition[EBase]) -> T & None:
         condition = get_condition_filter(__condition)
         modified = False
         if condition(self):
