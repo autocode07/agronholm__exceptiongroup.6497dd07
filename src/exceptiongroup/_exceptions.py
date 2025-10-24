@@ -163,10 +163,5 @@ class BaseExceptionGroup(BaseException, Generic[EBase]):
 
 class ExceptionGroup(BaseExceptionGroup[E], Exception, Generic[E]):
     def __new__(cls, __message: str, __exceptions: Sequence[E]) -> ExceptionGroup[E]:
-        instance: ExceptionGroup[E] = super().__new__(cls, __message, __exceptions)
-        if cls is ExceptionGroup:
-            for exc in __exceptions:
-                if not isinstance(exc, Exception):
-                    raise TypeError("Cannot nest BaseExceptions in an ExceptionGroup")
-
-        return instance
+        """TODO: Implement this function"""
+        return super().__new__(cls, __message, __exceptions)
