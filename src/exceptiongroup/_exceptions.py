@@ -78,6 +78,7 @@ class BaseExceptionGroup(BaseException, Generic[EBase]):
 
     @property
     def exceptions(self) -> tuple[EBase, ...]:
+        """TODO: Implement this function"""
         return tuple(self._exceptions)
 
     def subgroup(self: T, __condition: _SplitCondition[EBase]) -> T | None:
